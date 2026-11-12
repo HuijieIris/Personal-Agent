@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 96 96" fill="none">
+  <!-- 小UP：坐姿黑猫剪影，大白眼，轻科技感 -->
+  <defs>
+    <radialGradient id="catBody" cx="0.38" cy="0.3" r="0.82">
+      <stop offset="0" stop-color="#33303C"/>
+      <stop offset="0.55" stop-color="#232029"/>
+      <stop offset="1" stop-color="#15131A"/>
+    </radialGradient>
+  </defs>
+
+  <g fill="url(#catBody)" stroke="url(#catBody)" stroke-linejoin="round" stroke-linecap="round">
+    <!-- 尾巴：从右侧向上弯 -->
+    <path d="M66 74 C80 74 84 62 80 54 C77 48 71 49 71 55 C71 59 74 60 75 57"
+          stroke-width="7.5" fill="none"/>
+
+    <!-- 身体：坐姿的圆润梯形 -->
+    <path d="M28 78 C24 66 30 56 38 52 L58 52 C66 56 72 66 68 78 Z"/>
+
+    <!-- 前腿 -->
+    <rect x="38.5" y="70" width="6.6" height="12" rx="3.3"/>
+    <rect x="51" y="70" width="6.6" height="12" rx="3.3"/>
+
+    <!-- 头：略宽的圆 -->
+    <ellipse cx="47" cy="36" rx="20" ry="18"/>
+
+    <!-- 左耳 -->
+    <path d="M31 24 L29.5 12.5 L40.5 19 Z"/>
+    <!-- 右耳 -->
+    <path d="M55 19 L66 12.5 L63 24.5 Z"/>
+  </g>
+
+  <!-- 胡须 -->
+  <g stroke="#15131A" stroke-width="1.5" stroke-linecap="round" opacity="0.9">
+    <path d="M26 34 L33 33"/>
+    <path d="M25.5 38.5 L33 38"/>
+    <path d="M68 34 L61.5 33"/>
+    <path d="M68.5 38.5 L61.5 38"/>
+  </g>
+
+  <!-- 大眼睛：白圈 + 黑瞳，留一个高光点 -->
+  <circle cx="40" cy="36" r="6.6" fill="#FFFFFF"/>
+  <circle cx="40" cy="36" r="3.3" fill="#15131A"/>
+  <circle cx="41.3" cy="34.6" r="1.15" fill="#FFFFFF"/>
+
+  <circle cx="56" cy="36" r="6.6" fill="#FFFFFF"/>
+  <circle cx="56" cy="36" r="3.3" fill="#15131A"/>
+  <circle cx="57.3" cy="34.6" r="1.15" fill="#FFFFFF"/>
+
+  <!-- 鼻子 -->
+  <path d="M47 43 L48.7 45.2 L45.3 45.2 Z" fill="#15131A"/>
+</svg>
