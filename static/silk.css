@@ -1,0 +1,375 @@
+/* 奶油白 × 薰衣草紫 × 动态绸缎
+   ---------------------------------------------------------------
+   层级：canvas(fixed, z=-2) < fallback(fixed, z=-2) < 内容
+   所有面板不透明，保证文字在这样的背景上依然清晰。
+*/
+
+:root {
+  /* 绸缎配色，供兜底渐变和面板描边共用 */
+  --silk-cream: #FBF8F3;
+  --silk-lavender: #E5E0F5;
+  --silk-pearl: #F2E8F0;
+  --silk-tint: rgba(139, 116, 214, 0.10);
+  --silk-border: rgba(139, 116, 214, 0.16);
+
+  /* 覆盖 design.css 的纯白，让面板带一点奶油感 */
+  --bg: #FAF8F5;
+  --surface: #FFFFFF;
+  --surface-alt: #FAF8FB;
+  --surface-soft: #F3F0F7;
+  --border: #EAE6F0;
+  --border-hover: #D6D0E4;
+}
+
+/* body 是 grid 容器，canvas 会被当成 grid item 排进格子并压缩高度，
+   所以显式脱离文档流。 */
+.silk-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+  grid-area: unset;
+}
+
+.silk-fallback {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.silk-fallback {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 12% 8%, rgba(200, 186, 240, 0.55), transparent 62%),
+    radial-gradient(100% 80% at 88% 92%, rgba(232, 205, 226, 0.55), transparent 60%),
+    radial-gradient(80% 60% at 50% 50%, var(--silk-cream), transparent 70%),
+    linear-gradient(160deg, var(--silk-cream), var(--silk-lavender));
+}
+
+.silk-fallback[hidden] { display: none; }
+
+/* 内容层：保持布局不变，只让面板略微透出背景 */
+/* 用 html body 提高优先级，不依赖样式表加载顺序 */
+html body.chat-app,
+html body.workbench-app {
+  background: transparent !important;
+}
+
+/* 侧栏：不依赖 backdrop-filter 也能透出绸缎色 */
+html body.chat-app .conv-sidebar,
+body.chat-app .conv-sidebar {
+  background: rgba(250, 248, 255, 0.56) !important;
+}
+
+html body.chat-app .chat-shell,
+html body.chat-app .layout,
+html body.chat-app .chat-main,
+html body.chat-app #logScroll,
+html body.chat-app #main {
+  background: transparent !important;
+}
+
+/* 内容层抬到 canvas 之上 */
+body.chat-app > .conv-sidebar,
+body.chat-app > .chat-shell,
+body.chat-app > .conv-scrim,
+body.chat-app > .drawer,
+body.chat-app > .backdrop,
+body.workbench-app > .wb-nav,
+body.workbench-app > .wb-main,
+body.workbench-app > .wb-subpage,
+body.workbench-app > .wb-scrim,
+body.workbench-app > .wb-drawer {
+  position: relative;
+  z-index: 1;
+}
+
+/* 侧栏：奶油白微透明 + 毛玻璃，透出一点丝缎的光 */
+body.chat-app .conv-sidebar {
+  background: rgba(252, 250, 255, 0.58);
+  backdrop-filter: saturate(1.2) blur(20px);
+  -webkit-backdrop-filter: saturate(1.15) blur(18px);
+  border-right: 1px solid var(--silk-border);
+}
+
+/* 顶栏同样轻透，但保持文字对比 */
+body.chat-app .chat-header {
+  background: rgba(255, 255, 255, 0.58);
+  backdrop-filter: saturate(1.1) blur(14px);
+  -webkit-backdrop-filter: saturate(1.1) blur(14px);
+  border-bottom: 1px solid var(--silk-border);
+}
+
+/* 输入框：实心白，保证光标与文字最清楚 */
+body.chat-app .composer-shell {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--silk-border);
+  box-shadow: 0 8px 28px rgba(123, 106, 178, 0.10);
+}
+
+/* 助手气泡：略带紫调的奶油白 */
+body.chat-app .bubble.assistant,
+body.chat-app .msg.assistant .bubble {
+  background: rgba(255, 255, 255, 0.90);
+  border-color: var(--silk-border);
+}
+
+/* 用户气泡维持软黑，在浅紫背景上对比更强 */
+body.chat-app .bubble.user,
+body.chat-app .msg.user .bubble {
+  background: var(--accent);
+}
+
+/* 工作台：卡片保持白底，页面透出绸缎 */
+body.workbench-app .wb-nav {
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: saturate(1.15) blur(18px);
+  -webkit-backdrop-filter: saturate(1.15) blur(18px);
+  border-right-color: var(--silk-border);
+}
+
+body.workbench-app .wb-block,
+body.workbench-app .wb-metric,
+body.workbench-app .wb-cert-card,
+body.workbench-app .wb-plan-card,
+body.workbench-app .wb-course-card,
+body.workbench-app .wb-honor {
+  background-color: rgba(255, 255, 255, 0.92);
+  border-color: var(--silk-border);
+}
+
+/* 输入区域底部渐隐，避免滚动内容贴着绸缎边缘 */
+body.chat-app .composer {
+  background: linear-gradient(to top, rgba(250, 248, 245, 0.96) 55%, transparent);
+}
+
+/* 降低动态：CSS 层的过渡也一起收掉 */
+@media (prefers-reduced-motion: reduce) {
+  body.chat-app .conv-sidebar,
+  body.chat-app .chat-header,
+  body.workbench-app .wb-nav {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* 移动端 backdrop-filter 开销高，退化为更高的不透明度 */
+@media (max-width: 900px) {
+  body.chat-app .conv-sidebar,
+  body.chat-app .chat-header,
+  body.workbench-app .wb-nav {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(255, 255, 255, 0.96);
+  }
+}
+
+/* ------------------------------------------------------ 进入对话后转白底 */
+
+/* 有对话内容时，绸缎淡出、面板转实白，保证长文本最易读。
+   用 opacity 过渡而不是 display，避免切换时布局跳动。 */
+body.chat-app .silk-canvas,
+body.chat-app .silk-fallback {
+  transition: opacity calc(var(--duration-sidebar) * 1.6) var(--ease-out);
+}
+
+body.chat-app.has-conversation .silk-canvas,
+body.chat-app.has-conversation .silk-fallback {
+  opacity: 0;
+}
+
+body.chat-app.has-conversation {
+  background: var(--bg) !important;
+}
+
+body.chat-app.has-conversation .conv-sidebar {
+  background: var(--surface) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-right-color: var(--border) !important;
+}
+
+body.chat-app.has-conversation .chat-header {
+  background: var(--surface) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom-color: var(--border) !important;
+}
+
+body.chat-app.has-conversation .composer-shell {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+  box-shadow: 0 2px 10px rgba(25, 25, 25, 0.04) !important;
+}
+
+body.chat-app.has-conversation .bubble.assistant,
+body.chat-app.has-conversation .msg.assistant .bubble {
+  background: var(--surface-alt) !important;
+  border-color: var(--border) !important;
+}
+
+body.chat-app.has-conversation .composer {
+  background: linear-gradient(to top, var(--bg) 55%, transparent) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.chat-app .silk-canvas,
+  body.chat-app .silk-fallback {
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------------------ 品牌与吉祥物 */
+
+.hero-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.hero-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  box-shadow: 0 4px 14px rgba(124, 99, 204, 0.22);
+}
+
+.hero-brand-name {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.hero-brand-en {
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: rgba(139, 116, 214, 0.14);
+  color: #6b52b8;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.hero-slogan {
+  margin: 8px 0 20px;
+  color: var(--text-tertiary);
+  font-size: 12.5px;
+  letter-spacing: 0.01em;
+}
+
+.hero-mascot-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.hero-mascot {
+  width: 84px;
+  height: 84px;
+  /* 轻微的漂浮 + 呼吸，增强生命感 */
+  animation: mascotFloat 4.4s var(--ease-out) infinite;
+  filter: drop-shadow(0 10px 20px rgba(124, 99, 204, 0.20));
+}
+
+@keyframes mascotFloat {
+  0%   { transform: translateY(0) scale(1); }
+  45%  { transform: translateY(-7px) scale(1.025); }
+  70%  { transform: translateY(-3px) scale(1.01); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+.hero-sub-lead {
+  margin-bottom: 4px !important;
+  color: var(--text) !important;
+  font-size: 15px !important;
+  font-weight: 500;
+}
+
+/* 助手消息头像换成小UP */
+.msg.assistant .avatar,
+.bubble-avatar,
+.msg-mark {
+  background-image: url("/static/mascot.svg");
+  background-size: cover;
+  background-position: center;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-mascot { animation: none; }
+}
+
+@media (max-width: 900px) {
+  .hero-mascot { width: 72px; height: 72px; }
+  .hero-mascot-wrap { margin-bottom: 10px; }
+}
+
+/* 品牌标识（顶栏 / 侧栏 / 工作台导航） */
+.brand-logo {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  flex: none;
+}
+
+.conv-brand img { border-radius: 7px; }
+
+.brand-tag {
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(139, 116, 214, 0.13);
+  color: #6b52b8;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.conv-brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 2px 8px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.conv-brand img {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  flex: none;
+}
+
+/* 助手头像尺寸略放大，猫脸细节才不糊 */
+.msg-avatar-up { width: 32px !important; height: 32px !important; }
+
+/* 助手消息头像：小UP 小猫，浅紫圆底衬托黑色剪影 */
+/* background-color 不用简写，否则会把 background-image 一起重置掉 */
+.msg-avatar-up {
+  background-color: rgba(226, 216, 250, 0.9) !important;
+  background-image: url("/static/mascot.svg") !important;
+  background-size: 94% !important;
+  background-repeat: no-repeat !important;
+  background-position: center 58% !important;
+  border-radius: 50% !important;
+  overflow: hidden;
+}
