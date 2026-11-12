@@ -1,0 +1,1534 @@
+/* 学习工作台：左侧导航 + 只读看板。
+   token 全部来自 design.css，不引入新色系。 */
+
+/* design.css sets `body.app` to flex-column; the workbench needs a two-column
+   grid, so this rule must be specific enough to win. */
+body.workbench-app {
+  display: grid;
+  grid-template-columns: 216px minmax(0, 1fr);
+  align-items: start;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+}
+
+/* ---------------------------------------------------------------- 左侧导航 */
+
+.wb-nav {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  height: 100vh;
+  padding: 20px 12px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+}
+
+.wb-nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px;
+}
+
+.wb-nav-brand .brand-mark {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--text-inverse);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.wb-nav-brand-text {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.wb-nav-list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wb-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--duration-fast), color var(--duration-fast);
+}
+
+.wb-nav-item svg { width: 18px; height: 18px; flex: none; }
+
+.wb-nav-item:hover { background: var(--surface-hover); color: var(--text); }
+
+.wb-nav-item:focus-visible { outline: 2px solid var(--accent-ring); outline-offset: 2px; }
+
+.wb-nav-item.is-active {
+  background: var(--accent-soft);
+  color: var(--text);
+  font-weight: 500;
+}
+
+.wb-nav-foot { padding-top: 8px; border-top: 1px solid var(--border); }
+
+.wb-nav-chat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: var(--radius-control);
+  color: var(--link);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.wb-nav-chat svg { width: 18px; height: 18px; flex: none; }
+
+.wb-nav-chat:hover { background: var(--blue-soft); }
+
+/* ------------------------------------------------------------------ 主区域 */
+
+.wb-main {
+  min-width: 0;
+  max-width: 860px;
+  padding: 32px 28px 96px;
+}
+
+/* `display:flex` beats the bare [hidden] rule, so state it explicitly. */
+.wb-head[hidden] { display: none; }
+
+.wb-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.wb-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.wb-subtitle {
+  margin: 4px 0 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wb-error {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--error);
+  border-radius: var(--radius-compact);
+  background: var(--error-soft);
+  color: var(--text);
+  font-size: 13px;
+}
+
+/* ------------------------------------------------------------------ 区块 */
+
+/* `display:flex` would otherwise beat the `hidden` attribute's own rule. */
+.wb-view { display: flex; flex-direction: column; gap: 20px; }
+.wb-view[hidden] { display: none; }
+
+.wb-block {
+  padding: 18px 18px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.wb-block-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.wb-block-head h2 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.wb-count {
+  color: var(--text-tertiary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wb-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ------------------------------------------------------------------ 行项目 */
+
+.wb-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.wb-row:first-child { border-top: 0; }
+
+.wb-row-time {
+  flex: none;
+  width: 92px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wb-row-body { flex: 1; min-width: 0; }
+
+.wb-row-title {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wb-row-meta {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-tertiary);
+  font-size: 12px;
+}
+
+/* 琥珀只给「需要人看一眼」的：逾期或 24 小时内 */
+.wb-row.is-urgent .wb-row-time { color: var(--amber-deep); font-weight: 500; }
+
+.wb-tag {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-soft);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.wb-tag.is-urgent { background: var(--amber-soft); color: var(--amber-deep); }
+.wb-tag.is-done { background: var(--success-soft); color: var(--success); }
+.wb-tag.is-missed { background: var(--error-soft); color: var(--error); }
+
+/* 目标进度条：纯 CSS，无图表库 */
+.wb-progress {
+  flex: none;
+  width: 96px;
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--surface-soft);
+}
+
+.wb-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+.wb-progress-text {
+  flex: none;
+  min-width: 56px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.wb-empty {
+  padding: 10px 0 6px;
+  color: var(--text-tertiary);
+  font-size: 13px;
+}
+
+.wb-empty-block { padding-bottom: 18px; }
+
+.wb-empty-block p {
+  margin: 0 0 14px;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+/* ------------------------------------------------------------- 响应式 */
+
+@media (max-width: 820px) {
+  .workbench-app { grid-template-columns: minmax(0, 1fr); }
+
+  /* 移动端：导航转到底部，图标在上文字在下 */
+  .wb-nav {
+    position: fixed;
+    z-index: 20;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    top: auto;
+    flex-direction: row;
+    gap: 0;
+    height: auto;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    border-right: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .wb-nav-brand, .wb-nav-foot { display: none; }
+
+  .wb-nav-list { flex-direction: row; gap: 2px; }
+
+  .wb-nav-list li { flex: 1; }
+
+  .wb-nav-item {
+    flex-direction: column;
+    gap: 3px;
+    justify-content: center;
+    min-height: 48px;
+    padding: 4px 2px;
+    font-size: 11px;
+  }
+
+  .wb-nav-item svg { width: 20px; height: 20px; }
+
+  .wb-main {
+    max-width: none;
+    padding: 20px 16px 88px;
+  }
+
+  .wb-title { font-size: 19px; }
+  .wb-row-time { width: 76px; }
+  .wb-progress { width: 64px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wb-nav-item { transition: none; }
+}
+
+/* ------------------------------------------------------------ 双列栅格 */
+
+.wb-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.wb-block-wide { grid-column: span 2; }
+
+@media (max-width: 1100px) {
+  .wb-grid { grid-template-columns: minmax(0, 1fr); }
+  .wb-block-wide { grid-column: span 1; }
+}
+
+/* ------------------------------------------------------------ 推荐卡片 */
+
+.wb-recs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wb-rec {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface-alt);
+  transition: opacity var(--duration) var(--ease-out),
+              transform var(--duration) var(--ease-out);
+}
+
+.wb-rec.is-removed { opacity: 0; transform: translateX(8px); }
+
+.wb-rec-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.wb-rec-name {
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* 惯例时间用次级色，确定日期才用正文色——不能让猜测看起来像事实 */
+.wb-rec-time {
+  margin: 0 0 6px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.wb-rec-time.is-exact {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.wb-rec-note {
+  margin: 0 0 10px;
+  color: var(--text-tertiary);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.wb-rec-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.wb-rec-link {
+  color: var(--link);
+  font-size: 12.5px;
+  text-decoration: none;
+}
+
+.wb-rec-link:hover { text-decoration: underline; }
+
+.wb-rec-verified {
+  color: var(--text-tertiary);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wb-rec-actions {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wb-rec { transition: none; }
+}
+
+/* --------------------------------------------------------- 头部按钮组 */
+
+.wb-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+/* 「回到首页」是 Ghost，刷新是 Quiet——同屏只允许一个强调动作。 */
+#wbBackHome svg {
+  width: 15px;
+  height: 15px;
+  margin-right: 2px;
+}
+
+#wbBackHome {
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (max-width: 820px) {
+  /* 窄屏只留箭头，文字交给读屏软件。 */
+  #wbBackHome .wb-back-label { display: none; }
+  #wbBackHome { padding: 6px 10px; }
+}
+
+
+.wb-version {
+  margin: 10px 0 0;
+  padding: 0 12px;
+  color: var(--text-tertiary);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 820px) {
+  .wb-version { display: none; }
+}
+
+/* ------------------------------------------------------------ 课表与课程 */
+
+.wb-next-class {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.wb-next-label {
+  flex: none;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.wb-next-body {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  font-size: 13.5px;
+}
+
+.wb-next-body strong { font-weight: 600; }
+.wb-next-body span { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+
+.wb-head-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* 周视图：CSS Grid，纯手写不引图表库 */
+.wb-timetable { overflow-x: auto; }
+
+.wb-tt-grid {
+  display: grid;
+  grid-template-columns: 56px repeat(7, minmax(96px, 1fr));
+  gap: 4px;
+  min-width: 720px;
+}
+
+.wb-tt-corner { }
+
+.wb-tt-head {
+  padding-bottom: 6px;
+  color: var(--text-tertiary);
+  font-size: 11.5px;
+  text-align: center;
+}
+
+.wb-tt-time {
+  display: grid;
+  place-items: center;
+  color: var(--text-tertiary);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wb-tt-cell {
+  min-height: 52px;
+  border-radius: var(--radius-compact);
+  background: var(--surface-alt);
+}
+
+.wb-tt-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-height: 52px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-compact);
+  background: var(--accent-soft);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--duration-fast);
+}
+
+.wb-tt-slot:hover { background: var(--accent-soft-2); }
+
+/* 冲突用琥珀：需要人看一眼，但不是错误。 */
+.wb-tt-slot.is-conflict {
+  border-color: var(--amber);
+  background: var(--amber-soft);
+}
+
+.wb-tt-name {
+  font-size: 12.5px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wb-tt-meta {
+  font-size: 10.5px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 课程卡片 */
+.wb-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.wb-course-card {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface-alt);
+}
+
+.wb-course-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wb-course-head h3 {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.wb-course-actions {
+  display: flex;
+  gap: 2px;
+  flex: none;
+  opacity: 0;
+  transition: opacity var(--duration-fast);
+}
+
+.wb-course-card:hover .wb-course-actions,
+.wb-course-card:focus-within .wb-course-actions { opacity: 1; }
+
+.wb-course-meta {
+  margin: 6px 0 0;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+}
+
+.wb-course-note {
+  margin: 8px 0 0;
+  color: var(--text-tertiary);
+  font-size: 11.5px;
+}
+
+/* ------------------------------------------------------------ 对话框 */
+
+.wb-dialog {
+  width: min(520px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-modal);
+  color: var(--text);
+}
+
+.wb-dialog::backdrop { background: var(--scrim); }
+
+.wb-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.wb-dialog-head h2 { margin: 0; font-size: 15px; font-weight: 600; }
+
+.wb-dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.wb-field { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 0; }
+
+.wb-field-row { display: flex; gap: 10px; }
+
+.wb-field label {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.wb-field input,
+.wb-field select {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-compact);
+  background: var(--surface);
+  font: inherit;
+  font-size: 13.5px;
+}
+
+.wb-field input:focus,
+.wb-field select:focus {
+  outline: 2px solid var(--accent-ring);
+  outline-offset: 1px;
+}
+
+.wb-hint { margin: 0; color: var(--text-tertiary); font-size: 11.5px; }
+
+.wb-req { color: var(--error); font-weight: 600; }
+
+.wb-dialog-error {
+  padding: 8px 10px;
+  border-radius: var(--radius-compact);
+  background: var(--error-soft);
+  font-size: 12.5px;
+}
+
+.wb-dialog-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 820px) {
+  .wb-field-row { flex-direction: column; }
+  .wb-course-actions { opacity: 1; }
+}
+
+/* ------------------------------------------------------------ 作业列表 */
+
+.wb-filter {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-soft);
+}
+
+.wb-filter-btn {
+  padding: 4px 10px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background var(--duration-fast), color var(--duration-fast);
+}
+
+.wb-filter-btn:hover { color: var(--text); }
+
+.wb-filter-btn.is-active {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 500;
+}
+
+.wb-row-actions {
+  display: flex;
+  gap: 2px;
+  flex: none;
+  opacity: 0;
+  transition: opacity var(--duration-fast);
+}
+
+.wb-row:hover .wb-row-actions,
+.wb-row:focus-within .wb-row-actions { opacity: 1; }
+
+@media (max-width: 820px) {
+  .wb-row-actions { opacity: 1; }
+  .wb-head-tools { flex-wrap: wrap; }
+}
+
+/* --------------------------------------------------- 作业概览与独立页 */
+
+.wb-block-link {
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px 0 2px;
+  border: 0;
+  border-top: 1px solid var(--border);
+  background: transparent;
+  color: var(--link);
+  font: inherit;
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.wb-block-link:hover { color: var(--link-hover); text-decoration: underline; }
+
+/* `display:flex` beats the bare [hidden] rule — state the hidden case too. */
+.wb-subpage { display: flex; flex-direction: column; gap: 16px; }
+.wb-subpage[hidden] { display: none; }
+
+.wb-filter.is-block {
+  align-self: flex-start;
+  padding: 3px;
+}
+
+.wb-assignment-list { padding: 0 16px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); }
+
+.wb-row-clickable { cursor: pointer; border-radius: var(--radius-compact); }
+
+.wb-row-clickable:hover { background: var(--surface-hover); }
+
+.wb-row-clickable:focus-visible {
+  outline: 2px solid var(--accent-ring);
+  outline-offset: -2px;
+}
+
+/* ------------------------------------------------------------ 详情侧栏 */
+
+.wb-drawer {
+  position: fixed;
+  z-index: 61;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  width: 380px;
+  max-width: 100vw;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  box-shadow: var(--shadow-modal);
+  transform: translateX(100%);
+  transition: transform var(--duration-sidebar) var(--ease-out);
+}
+
+.wb-drawer.is-open { transform: translateX(0); }
+
+.wb-drawer-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  flex: none;
+}
+
+.wb-drawer-head h2 {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.wb-drawer-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.wb-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--scrim);
+  opacity: 0;
+  transition: opacity var(--duration) var(--ease-out);
+}
+
+.wb-scrim.is-open { opacity: 1; }
+
+.wb-detail-list { margin: 0 0 18px; }
+
+.wb-detail-list div {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13.5px;
+}
+
+.wb-detail-list dt {
+  flex: none;
+  width: 72px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.wb-detail-list dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+
+.wb-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 820px) {
+  .wb-drawer { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wb-drawer, .wb-scrim { transition: none; }
+}
+
+/* ------------------------------------------------------------ 考证规划 */
+
+/* 浅紫只用于考证模块的类别标识与卡片描边，不进入其他模块，
+   也不替换主行动色（仍是软黑）。 */
+.wb-cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.wb-cert-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-top: 2px solid rgba(139, 116, 214, 0.55);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.wb-cert-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wb-cert-cat {
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(139, 116, 214, 0.12);
+  color: #6b52b8;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.wb-cert-diff {
+  color: var(--text-tertiary);
+  font-size: 11.5px;
+}
+
+.wb-cert-name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+.wb-cert-time {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.wb-cert-time.is-exact {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.wb-cert-facts { margin: 0; display: flex; flex-direction: column; gap: 4px; }
+
+.wb-cert-facts div { display: flex; gap: 8px; font-size: 12px; }
+
+.wb-cert-facts dt { flex: none; width: 60px; color: var(--text-tertiary); }
+.wb-cert-facts dd { margin: 0; min-width: 0; color: var(--text-secondary); line-height: 1.5; }
+
+.wb-cert-note {
+  margin: 0;
+  color: var(--text-tertiary);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.wb-cert-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.wb-cert-link {
+  color: var(--link);
+  font-size: 12.5px;
+  text-decoration: none;
+}
+
+.wb-cert-link:hover { text-decoration: underline; }
+
+.wb-cert-target {
+  margin: 0 0 4px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+/* 目标卡片 */
+.wb-cert-goals {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.wb-plan-card {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface-alt);
+}
+
+.wb-plan-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wb-plan-head h3 { margin: 0; font-size: 14px; font-weight: 600; }
+
+.wb-plan-countdown {
+  flex: none;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wb-plan-countdown.is-urgent { color: var(--amber-deep); font-weight: 600; }
+
+.wb-plan-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 6px;
+}
+
+.wb-plan-progress .wb-progress { flex: 1; width: auto; }
+
+.wb-plan-today {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.wb-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  cursor: pointer;
+}
+
+.wb-check input { margin-top: 3px; flex: none; }
+
+.wb-row.is-done .wb-row-title {
+  color: var(--text-tertiary);
+  text-decoration: line-through;
+}
+
+/* --------------------------------------------------- 推荐理由与科目选择 */
+
+.wb-cert-reason {
+  margin: 0;
+  padding: 4px 8px;
+  border-radius: var(--radius-compact);
+  background: rgba(139, 116, 214, 0.10);
+  color: #5b46a0;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.wb-cert-reason[data-kind="universal"] {
+  background: var(--surface-soft);
+  color: var(--text-secondary);
+}
+
+.wb-cert-reason[data-kind="goal"] {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.wb-subject-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px 0;
+}
+
+.wb-subject-chip {
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface-alt);
+  font-size: 12.5px;
+}
+
+.wb-subject-chip.is-fixed {
+  border-color: rgba(139, 116, 214, 0.4);
+  background: rgba(139, 116, 214, 0.08);
+}
+
+.wb-subject-opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-compact);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.wb-subject-opt:hover { background: var(--surface-hover); }
+
+.wb-subject-opt input { margin: 0; }
+
+.wb-subject-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.wb-subject-label {
+  color: var(--text-tertiary);
+  font-size: 11.5px;
+  min-width: 32px;
+}
+
+/* ------------------------------------------------------------ 证书荣誉榜 */
+
+.wb-honor-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+/* 勋章：纯 CSS 轻质感，不引图片 */
+.wb-honor {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background:
+    radial-gradient(120% 100% at 0% 0%, rgba(139, 116, 214, 0.09), transparent 60%),
+    var(--surface);
+}
+
+.wb-honor-medal {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(150deg, #efeaff 0%, #ddd4ff 55%, #c9bcf5 100%);
+  box-shadow: inset 0 -2px 4px rgba(90, 70, 160, 0.16),
+              inset 0 2px 3px rgba(255, 255, 255, 0.85),
+              0 2px 6px rgba(120, 100, 190, 0.18);
+}
+
+.wb-honor-medal.is-empty {
+  background: var(--surface-soft);
+  box-shadow: none;
+}
+
+.wb-honor-mark {
+  font-size: 20px;
+  font-weight: 600;
+  color: #5b46a0;
+}
+
+.wb-honor-medal.is-empty .wb-honor-mark { color: var(--text-tertiary); }
+
+.wb-honor-body { min-width: 0; }
+
+.wb-honor-body h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.wb-honor-meta {
+  margin: 3px 0 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wb-honor-note {
+  margin: 2px 0 0;
+  color: var(--text-tertiary);
+  font-size: 11px;
+}
+
+.wb-honor-actions {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity var(--duration-fast);
+}
+
+.wb-honor:hover .wb-honor-actions,
+.wb-honor:focus-within .wb-honor-actions { opacity: 1; }
+
+.wb-honor-empty { background: var(--surface-alt); }
+
+/* ------------------------------------------------------------ 分类区块 */
+
+.wb-bucket { margin-bottom: 18px; }
+.wb-bucket:last-child { margin-bottom: 0; }
+
+.wb-bucket-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.wb-bucket-head h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.wb-search { margin-bottom: 12px; }
+
+.wb-search input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  font: inherit;
+  font-size: 13.5px;
+}
+
+.wb-search input:focus {
+  outline: 2px solid var(--accent-ring);
+  outline-offset: 1px;
+}
+
+@media (max-width: 820px) {
+  .wb-honor-actions { opacity: 1; }
+}
+
+/* ------------------------------------------------ 分类折叠（查看更多 / 收起） */
+
+.wb-bucket-more {
+  overflow: hidden;
+  transition: max-height var(--duration-sidebar) var(--ease-out),
+              opacity var(--duration) var(--ease-out),
+              margin-top var(--duration) var(--ease-out);
+}
+
+.wb-bucket-more.is-collapsed {
+  max-height: 0;
+  opacity: 0;
+  margin-top: 0;
+  /* 折叠时不参与交互，避免 Tab 键跳进看不见的卡片 */
+  visibility: hidden;
+}
+
+.wb-bucket-more.is-expanded {
+  /* 足够大的上限，让高度按内容自然撑开；动画结束后仍是自适应高度 */
+  max-height: 4000px;
+  opacity: 1;
+  margin-top: 12px;
+  visibility: visible;
+}
+
+/* 展开时给卡片一点渐入，让整块不像是瞬间贴上去的 */
+.wb-bucket-more.is-expanded .wb-cert-card {
+  animation: wbCardIn var(--duration-sidebar) var(--ease-out) both;
+}
+
+@keyframes wbCardIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.wb-bucket-toggle {
+  margin-top: 10px;
+  border-top: 0;
+  padding: 6px 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wb-bucket-more,
+  .wb-bucket-more.is-expanded .wb-cert-card {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------ 职业与成长 */
+
+.wb-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.wb-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background:
+    radial-gradient(120% 120% at 100% 0%, rgba(139, 116, 214, 0.08), transparent 62%),
+    var(--surface);
+}
+
+.wb-metric-value {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.wb-metric-label { font-size: 12.5px; color: var(--text-secondary); }
+.wb-metric-hint { font-size: 11.5px; color: var(--text-tertiary); }
+
+.wb-career-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+
+.wb-job-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
+
+.wb-job {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface-alt);
+}
+
+.wb-job-main h3 { margin: 0; font-size: 13.5px; font-weight: 600; }
+.wb-job-main p { margin: 3px 0 0; font-size: 12px; color: var(--text-secondary); }
+.wb-job-meta { color: var(--text-tertiary) !important; font-size: 11px !important; }
+
+.wb-diary-form { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+
+.wb-diary-form textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-compact);
+  background: var(--surface);
+  font: inherit;
+  font-size: 13.5px;
+  resize: vertical;
+}
+
+.wb-diary-form textarea:focus {
+  outline: 2px solid var(--accent-ring);
+  outline-offset: 1px;
+}
+
+.wb-diary-row { display: flex; align-items: center; gap: 10px; justify-content: flex-end; }
+
+.wb-diary-row select {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-compact);
+  background: var(--surface);
+  font: inherit;
+  font-size: 12.5px;
+}
+
+.wb-review-part { margin-top: 10px; }
+.wb-review-part h4 { margin: 0 0 4px; font-size: 12.5px; font-weight: 600; color: var(--text-secondary); }
+.wb-review-part ul { margin: 0; padding-left: 18px; }
+.wb-review-part li { font-size: 13px; line-height: 1.6; }
+
+.wb-unlinked {
+  color: var(--amber-deep);
+  font-size: 12.5px;
+}
+
+/* ------------------------------------------------------------ 课表导入 */
+
+.wb-dialog-wide { width: min(860px, calc(100vw - 32px)); }
+.wb-dialog-wide .wb-dialog-body { max-height: 68vh; }
+
+.wb-import-tabs {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-soft);
+  margin-bottom: 12px;
+}
+
+.wb-import-tab {
+  padding: 6px 14px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.wb-import-tab.is-active {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 500;
+}
+
+.wb-import-panel { display: flex; flex-direction: column; gap: 10px; }
+.wb-import-panel[hidden] { display: none; }
+
+.wb-import-help summary {
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+}
+
+.wb-import-pre {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  max-height: 200px;
+  overflow: auto;
+  border-radius: var(--radius-compact);
+  background: var(--surface-soft);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.wb-import-steps {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+.wb-import-summary {
+  padding: 10px 12px;
+  border-radius: var(--radius-compact);
+  background: rgba(139, 116, 214, 0.08);
+  font-size: 12.5px;
+}
+
+.wb-import-table-wrap {
+  margin-top: 10px;
+  max-height: 320px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-compact);
+}
+
+.wb-import-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.wb-import-table th {
+  position: sticky;
+  top: 0;
+  padding: 8px 6px;
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.wb-import-table td {
+  padding: 6px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.wb-import-input {
+  width: 100%;
+  min-width: 64px;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-tag);
+  background: var(--surface);
+  font: inherit;
+  font-size: 12px;
+}
+
+.wb-import-status { white-space: nowrap; font-size: 11.5px; }
+.wb-import-status.is-ok { color: var(--success); }
+.wb-import-status.is-duplicate { color: var(--text-tertiary); }
+.wb-import-status.is-conflict { color: var(--amber-deep); }
+.wb-import-status.is-incomplete { color: var(--error); }
+
+.wb-import-issue {
+  display: block;
+  margin-top: 2px;
+  font-size: 10.5px;
+  color: var(--text-tertiary);
+  white-space: normal;
+}
+
+.wb-import-mode {
+  display: flex;
+  gap: 16px;
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.wb-import-mode label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
