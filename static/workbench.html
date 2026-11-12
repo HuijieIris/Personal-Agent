@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#FCFCFC" />
+  <meta name="app-version" content="__APP_VERSION__" />
+  <title>有点长进 · 学习工作台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23191919'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E5%AD%A6%3C/text%3E%3C/svg%3E" />
+  <link rel="preload" href="/static/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/static/design.css?v=__APP_VERSION__" />
+  <link rel="stylesheet" href="/static/workbench.css?v=__APP_VERSION__" />
+  <link rel="stylesheet" href="/static/silk.css?v=__APP_VERSION__" />
+  <script type="module" src="/static/js/workbench.js?v=__APP_VERSION__"></script>
+</head>
+<body class="app workbench-app">
+  <a class="skip-link" href="#wbMain">跳到主内容</a>
+
+  <!-- 左侧导航：五大中心固定竖排，移动端收成底部条 -->
+  <nav class="wb-nav" id="wbNav" aria-label="工作台导航">
+    <div class="wb-nav-brand">
+      <img class="brand-logo" src="/static/brand.svg" alt="" width="28" height="28" />
+      <span class="wb-nav-brand-text">有点长进</span>
+    </div>
+
+    <ul class="wb-nav-list" role="tablist" aria-orientation="vertical">
+      <li>
+        <button type="button" class="wb-nav-item is-active" role="tab" data-view="course"
+                aria-selected="true" aria-controls="viewCourse">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M9 5v14"/></svg>
+          <span>课程学习</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="wb-nav-item" role="tab" data-view="cert"
+                aria-selected="false" aria-controls="viewCert">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9 14l-1.5 7L12 19l4.5 2L15 14"/></svg>
+          <span>考证规划</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="wb-nav-item" role="tab" data-view="contest"
+                aria-selected="false" aria-controls="viewContest">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 01-8 0V4z"/><path d="M8 5H5v2a3 3 0 003 3M16 5h3v2a3 3 0 01-3 3"/><path d="M12 13v4M9 21h6"/></svg>
+          <span>竞赛科研</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="wb-nav-item" role="tab" data-view="career"
+                aria-selected="false" aria-controls="viewCareer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2"/></svg>
+          <span>职业发展</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="wb-nav-item" role="tab" data-view="growth"
+                aria-selected="false" aria-controls="viewGrowth">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+          <span>个人成长</span>
+        </button>
+      </li>
+    </ul>
+
+    <div class="wb-nav-foot">
+      <a class="wb-nav-chat" href="/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 01-11.5 7.2L4 21l1.8-5.5A8 8 0 1121 12z"/></svg>
+        <span>和小UP聊聊</span>
+      </a>
+      <p class="wb-version">有点长进 v__APP_VERSION__</p>
+    </div>
+  </nav>
+
+  <main class="wb-main" id="wbMain">
+    <header class="wb-head" id="wbMainHead">
+      <div>
+        <h1 class="wb-title" id="wbTitle">课程学习</h1>
+        <p class="wb-subtitle" id="wbSubtitle">加载中…</p>
+      </div>
+      <div class="wb-head-actions">
+        <a class="btn btn-ghost btn-sm" href="/" id="wbBackHome">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+          <span class="wb-back-label">回到首页</span>
+          <span class="sr-only">回到首页</span>
+        </a>
+        <button type="button" class="btn btn-ghost btn-sm" id="wbRefresh">刷新</button>
+      </div>
+    </header>
+
+    <div class="wb-error" id="wbError" role="alert" hidden></div>
+
+    <!-- ============================ 课程学习 ============================ -->
+    <section class="wb-view" id="viewCourse" role="tabpanel">
+      <!-- 下一节课 -->
+      <div class="wb-next-class" id="courseNext" hidden>
+        <span class="wb-next-label">下一节课</span>
+        <span class="wb-next-body">
+          <strong id="courseNextName"></strong>
+          <span id="courseNextMeta"></span>
+        </span>
+      </div>
+
+      <div class="wb-grid">
+        <section class="wb-block">
+          <div class="wb-block-head">
+            <h2>今日课程</h2>
+            <span class="wb-count" id="courseTodayCount">—</span>
+          </div>
+          <ul class="wb-list" id="courseToday"></ul>
+        </section>
+
+
+        <!-- 待完成作业概览：与今日课程并排，只显示最近 3 项 -->
+        <section class="wb-block">
+          <div class="wb-block-head">
+            <h2>待完成作业</h2>
+            <div class="wb-head-tools">
+              <span class="wb-count" id="asgOverviewCount">—</span>
+              <a class="btn btn-quiet btn-sm" href="/workbench/assignments">全部</a>
+            </div>
+          </div>
+          <ul class="wb-list" id="asgOverview"></ul>
+          <button type="button" class="wb-block-link" data-goto-assignments>查看全部作业 →</button>
+        </section>
+
+        <!-- 本周课表 -->
+        <section class="wb-block wb-block-wide">
+          <div class="wb-block-head">
+            <h2>本周课表</h2>
+            <div class="wb-head-tools">
+              <span class="wb-count" id="ttConflictHint"></span>
+              <button type="button" class="btn btn-quiet btn-sm" id="btnImportTimetable">导入课表</button>
+              <button type="button" class="btn btn-quiet btn-sm" id="btnAddCourse">+ 添加课程</button>
+            </div>
+          </div>
+          <div class="wb-timetable" id="timetableGrid"></div>
+        </section>
+
+        <!-- 我的课程卡片 -->
+        <section class="wb-block wb-block-wide">
+          <div class="wb-block-head">
+            <h2>我的课程</h2>
+            <span class="wb-count" id="courseCount">—</span>
+          </div>
+          <div class="wb-cards" id="courseCards"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============================ 我的作业（独立页） ============================ -->
+  <div class="wb-subpage" id="wbAssignmentsPage" hidden>
+    <header class="wb-head">
+      <div>
+        <h1 class="wb-title">我的作业</h1>
+        <p class="wb-subtitle" id="asgSubtitle">全部作业</p>
+      </div>
+      <div class="wb-head-actions">
+        <a class="btn btn-ghost btn-sm" href="/workbench">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+          <span class="wb-back-label">返回课程学习</span>
+        </a>
+        <button type="button" class="btn btn-quiet btn-sm" id="btnAddAssignment">+ 添加作业</button>
+      </div>
+    </header>
+
+    <div class="wb-filter is-block" role="group" aria-label="作业筛选">
+      <button type="button" class="wb-filter-btn is-active" data-afilter="open">未完成</button>
+      <button type="button" class="wb-filter-btn" data-afilter="overdue">已逾期</button>
+      <button type="button" class="wb-filter-btn" data-afilter="done">已完成</button>
+      <button type="button" class="wb-filter-btn" data-afilter="all">全部</button>
+    </div>
+
+    <ul class="wb-list wb-assignment-list" id="assignmentList"></ul>
+  </div>
+
+    <!-- ============================ 备考工作台 ============================ -->
+  <div class="wb-subpage" id="wbCertPlanPage" hidden>
+    <header class="wb-head">
+      <div>
+        <h1 class="wb-title" id="cpTitle">备考工作台</h1>
+        <p class="wb-subtitle" id="cpSubtitle"></p>
+      </div>
+      <div class="wb-head-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="cpBack">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+          <span class="wb-back-label">返回考证规划</span>
+        </button>
+      </div>
+    </header>
+    <div id="cpBody"></div>
+  </div>
+
+  <!-- ============================ 考证规划 ============================ -->
+  <section class="wb-view" id="viewCert" role="tabpanel" hidden>
+    <!-- 一、我的证书荣誉榜 -->
+  <section class="wb-block">
+        <div class="wb-block-head">
+        <h2>我的证书荣誉榜</h2>
+        <div class="wb-head-tools">
+          <span class="wb-count" id="honorCount">—</span>
+          <button type="button" class="btn btn-quiet btn-sm" id="btnAddHonor">+ 添加证书</button>
+        </div>
+        </div>
+        <div class="wb-honor-row" id="honorRow"></div>
+  </section>
+
+    <!-- 二、AI 为你推荐 -->
+  <section class="wb-block">
+        <div class="wb-block-head">
+        <h2>AI 为你推荐</h2>
+        <span class="wb-count" id="certMajorHint"></span>
+        </div>
+        <div id="certBuckets"></div>
+  </section>
+
+    <!-- 三、证书探索 -->
+  <section class="wb-block">
+        <div class="wb-block-head">
+        <h2>证书探索</h2>
+        </div>
+        <div class="wb-search">
+        <input type="search" id="certSearchInput" placeholder="搜索证书，比如：税务师 / 六级 / 银行" autocomplete="off" />
+        </div>
+        <div class="wb-cert-grid" id="certSearchResults"></div>
+        <p class="wb-empty" id="certSearchEmpty" hidden>没有找到相关证书。</p>
+  </section>
+
+    <!-- 四、我的考证目标 -->
+  <section class="wb-block">
+        <div class="wb-block-head">
+        <h2>我的考证目标</h2>
+        <span class="wb-count" id="certGoalCount">—</span>
+        </div>
+        <div class="wb-cert-goals" id="certGoals"></div>
+  </section>
+  </section>
+
+  <!-- ============================ 竞赛项目工作台 ============================ -->
+  <div class="wb-subpage" id="wbProjectPage" hidden>
+    <header class="wb-head">
+      <div>
+        <h1 class="wb-title" id="pjTitle">项目工作台</h1>
+        <p class="wb-subtitle" id="pjSubtitle"></p>
+      </div>
+      <div class="wb-head-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="pjBack">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+          <span class="wb-back-label">返回竞赛科研</span>
+        </button>
+      </div>
+    </header>
+    <div id="pjBody"></div>
+  </div>
+
+  <!-- ============================ 竞赛科研 ============================ -->
+    <section class="wb-view" id="viewContest" role="tabpanel" hidden>
+      <!-- 一、我的成果荣誉榜 -->
+      <section class="wb-block">
+        <div class="wb-block-head">
+          <h2>我的成果荣誉榜</h2>
+          <div class="wb-head-tools">
+            <span class="wb-count" id="outcomeCount">—</span>
+            <button type="button" class="btn btn-quiet btn-sm" id="btnAddOutcome">+ 添加成果</button>
+          </div>
+        </div>
+        <div class="wb-honor-row" id="outcomeRow"></div>
+      </section>
+
+      <!-- 二、AI 为你推荐 -->
+      <section class="wb-block">
+        <div class="wb-block-head">
+          <h2>AI 为你推荐</h2>
+          <span class="wb-count" id="contestMajorHint"></span>
+        </div>
+        <div id="contestBuckets"></div>
+      </section>
+
+      <!-- 三、竞赛科研广场 -->
+      <section class="wb-block">
+        <div class="wb-block-head"><h2>竞赛科研广场</h2></div>
+        <div class="wb-search">
+          <input type="search" id="contestSearchInput" placeholder="搜索赛事，比如：建模 / 蓝桥 / 电子" autocomplete="off" />
+        </div>
+        <div class="wb-cert-grid" id="contestSearchResults"></div>
+        <p class="wb-empty" id="contestSearchEmpty" hidden>没有找到相关赛事。</p>
+      </section>
+
+      <!-- 四、我的参与项目 -->
+      <section class="wb-block">
+        <div class="wb-block-head">
+          <h2>我的参与项目</h2>
+          <span class="wb-count" id="projectCount">—</span>
+        </div>
+        <div class="wb-cert-goals" id="projectList"></div>
+      </section>
+
+      <!-- 五、近期任务 -->
+      <section class="wb-block">
+        <div class="wb-block-head">
+          <h2>近期任务</h2>
+          <span class="wb-count" id="upcomingCount">—</span>
+        </div>
+        <ul class="wb-list" id="upcomingTasks"></ul>
+      </section>
+    </section>
+
+    <!-- ============================ 职业发展 ============================ -->
+    <section class="wb-view" id="viewCareer" role="tabpanel" hidden>
+      <!-- 职业发展看板 -->
+      <section class="wb-block">
+        <div class="wb-block-head"><h2>职业发展看板</h2></div>
+        <div class="wb-career-board" id="careerBoard"></div>
+      </section>
+
+      <!-- AI 职业推荐 -->
+      <section class="wb-block">
+        <div class="wb-block-head">
+          <h2>AI 职业推荐</h2>
+          <span class="wb-count" id="careerHint"></span>
+        </div>
+        <div class="wb-cert-grid" id="careerRoles"></div>
+        <div class="wb-bucket-more is-collapsed" id="careerMore">
+          <div class="wb-cert-grid" id="careerRolesRest"></div>
+        </div>
+        <button type="button" class="wb-block-link" id="careerToggle" hidden>查看更多</button>
+      </section>
+
+      <!-- 岗位推荐 -->
+      <section class="wb-block">
+        <div class="wb-block-head">
+          <h2>岗位推荐</h2>
+          <span class="wb-count">官方渠道</span>
+        </div>
+        <div class="wb-search">
+          <input type="search" id="jobSearchInput" placeholder="按方向筛选，比如：后端 / 审计 / 教师" autocomplete="off" />
+        </div>
+        <div class="wb-job-list" id="jobBoards"></div>
+        <p class="wb-hint">这里只提供公开的官方/正规招聘入口，不转载实时职位。岗位要求与截止时间以招聘方页面为准。</p>
+      </section>
+
+      <!-- 能力提升计划 -->
+      <section class="wb-block">
+        <div class="wb-block-head">
+          <h2>能力提升计划</h2>
+          <span class="wb-count" id="gapHint">选择一个方向查看差距</span>
+        </div>
+        <div id="gapBody">
+          <p class="wb-empty">从上面的推荐里点「查看能力差距」，或先填写你的技能自评。</p>
+        </div>
+        <button type="button" class="btn btn-quiet btn-sm" id="btnEditSkills" style="margin-top:12px">填写技能自评</button>
+      </section>
+    </section>
+
+    <!-- ============================ 个人成长 ============================ -->
+    <section class="wb-view" id="viewGrowth" role="tabpanel" hidden>
+      <!-- 成长看板 -->
+      <section class="wb-block">
+        <div class="wb-block-head"><h2>成长看板</h2>
+          <span class="wb-count" id="growthWeek"></span></div>
+        <div class="wb-metric-grid" id="growthMetrics"></div>
+      </section>
+
+      <!-- 我的目标 -->
+      <section class="wb-block">
+        <div class="wb-block-head">
+          <h2>我的目标</h2>
+          <span class="wb-count" id="goalCount2">—</span>
+        </div>
+        <ul class="wb-list" id="goalList2"></ul>
+      </section>
+
+      <!-- 习惯打卡 -->
+      <section class="wb-block">
+        <div class="wb-block-head">
+          <h2>习惯打卡</h2>
+          <div class="wb-head-tools">
+            <span class="wb-count" id="habitCount">—</span>
+            <button type="button" class="btn btn-quiet btn-sm" id="btnAddHabit">+ 新习惯</button>
+          </div>
+        </div>
+        <ul class="wb-list" id="habitList"></ul>
+      </section>
+
+      <!-- 成长日记 -->
+      <section class="wb-block">
+        <div class="wb-block-head">
+          <h2>成长日记</h2>
+          <span class="wb-count">仅自己可见</span>
+        </div>
+        <div class="wb-diary-form">
+          <textarea id="diaryLearned" rows="2" placeholder="今天学到了什么 / 做成了什么"></textarea>
+          <textarea id="diaryProblem" rows="2" placeholder="遇到的问题或卡点（选填）"></textarea>
+          <div class="wb-diary-row">
+            <select id="diaryMood">
+              <option value="">心情</option>
+              <option>开心</option><option>还不错</option><option>一般</option>
+              <option>有点累</option><option>低落</option>
+            </select>
+            <button type="button" class="btn btn-primary btn-sm" id="btnSaveDiary">记下来</button>
+          </div>
+        </div>
+        <ul class="wb-list" id="diaryList"></ul>
+        <button type="button" class="wb-block-link" id="btnClearDiaries" hidden>删除全部日记</button>
+      </section>
+
+      <!-- 成长分析 -->
+      <section class="wb-block">
+        <div class="wb-block-head">
+          <h2>成长分析</h2>
+          <button type="button" class="btn btn-quiet btn-sm" id="btnGrowthReview">生成本周复盘</button>
+        </div>
+        <div id="growthReview"></div>
+      </section>
+
+      <!-- 成长档案 -->
+      <section class="wb-block">
+        <div class="wb-block-head"><h2>成长档案</h2></div>
+        <ul class="wb-list" id="growthTimeline"></ul>
+      </section>
+    </section>
+
+  </main>
+  <!-- 课程 / 时段编辑对话框 -->
+  <dialog class="wb-dialog" id="courseDialog" aria-labelledby="courseDialogTitle">
+    <form class="wb-dialog-form" id="courseForm" method="dialog">
+      <header class="wb-dialog-head">
+        <h2 id="courseDialogTitle">添加课程</h2>
+        <button type="button" class="btn btn-quiet btn-sm" id="courseDialogClose" aria-label="关闭">关闭</button>
+      </header>
+      <div class="wb-dialog-body">
+        <div class="wb-field">
+          <label for="cfName">课程名称 <span class="wb-req">*</span></label>
+          <input id="cfName" name="name" required maxlength="60" placeholder="比如：高等数学" />
+        </div>
+        <div class="wb-field-row">
+          <div class="wb-field">
+            <label for="cfTeacher">教师</label>
+            <input id="cfTeacher" name="teacher" maxlength="30" placeholder="选填" />
+          </div>
+          <div class="wb-field">
+            <label for="cfRoom">地点</label>
+            <input id="cfRoom" name="classroom" maxlength="40" placeholder="比如：A301" />
+          </div>
+        </div>
+        <div class="wb-field-row">
+          <div class="wb-field">
+            <label for="cfWeekday">星期</label>
+            <select id="cfWeekday" name="weekday">
+              <option value="1">周一</option><option value="2">周二</option>
+              <option value="3">周三</option><option value="4">周四</option>
+              <option value="5">周五</option><option value="6">周六</option>
+              <option value="7">周日</option>
+            </select>
+          </div>
+          <div class="wb-field">
+            <label for="cfStart">开始</label>
+            <input id="cfStart" name="start_time" type="time" value="08:00" />
+          </div>
+          <div class="wb-field">
+            <label for="cfEnd">结束</label>
+            <input id="cfEnd" name="end_time" type="time" value="09:40" />
+          </div>
+        </div>
+        <div class="wb-field">
+          <label for="cfWeeks">教学周</label>
+          <input id="cfWeeks" name="weeks_mask" placeholder="留空=每周；或填 1,2,3 或 1-8" />
+          <p class="wb-hint">留空表示每周都上。填具体周次可做单双周或短学期课程。</p>
+        </div>
+        <div class="wb-dialog-error" id="courseError" role="alert" hidden></div>
+      </div>
+      <footer class="wb-dialog-foot">
+        <button type="button" class="btn btn-quiet btn-sm" id="courseCancel">取消</button>
+        <button type="submit" class="btn btn-primary btn-sm" id="courseSave">保存</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- 作业编辑对话框 -->
+  <dialog class="wb-dialog" id="asgDialog" aria-labelledby="asgDialogTitle">
+    <form class="wb-dialog-form" id="asgForm" method="dialog">
+      <header class="wb-dialog-head">
+        <h2 id="asgDialogTitle">添加作业</h2>
+        <button type="button" class="btn btn-quiet btn-sm" id="asgDialogClose" aria-label="关闭">关闭</button>
+      </header>
+      <div class="wb-dialog-body">
+        <div class="wb-field">
+          <label for="afTitle">作业内容 <span class="wb-req">*</span></label>
+          <input id="afTitle" name="title" required maxlength="200" placeholder="比如：第78页课后思考" />
+        </div>
+        <div class="wb-field">
+          <label for="afCourse">所属课程</label>
+          <select id="afCourse" name="course_id"><option value="">不关联课程</option></select>
+        </div>
+        <div class="wb-field-row">
+          <div class="wb-field">
+            <label for="afDue">截止日期</label>
+            <input id="afDue" name="due_date" type="date" />
+          </div>
+          <div class="wb-field">
+            <label for="afTime">截止时间</label>
+            <input id="afTime" name="due_time" type="time" value="23:59" />
+          </div>
+        </div>
+        <div class="wb-field" id="afStatusField" hidden>
+          <label for="afStatus">状态</label>
+          <select id="afStatus" name="status">
+            <option value="todo">待办</option><option value="doing">进行中</option>
+            <option value="done">已完成</option><option value="missed">逾期</option>
+          </select>
+        </div>
+        <div class="wb-dialog-error" id="asgError" role="alert" hidden></div>
+      </div>
+      <footer class="wb-dialog-foot">
+        <button type="button" class="btn btn-quiet btn-sm" id="asgCancel">取消</button>
+        <button type="submit" class="btn btn-primary btn-sm" id="asgSave">保存</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- 作业详情侧栏 -->
+  <div class="wb-scrim" id="asgScrim" hidden></div>
+  <aside class="wb-drawer" id="asgDrawer" aria-label="作业详情" aria-hidden="true">
+    <header class="wb-drawer-head">
+      <h2 id="asgDrawerTitle">作业详情</h2>
+      <button type="button" class="btn btn-quiet btn-sm" id="asgDrawerClose" aria-label="关闭">收起</button>
+    </header>
+    <div class="wb-drawer-body" id="asgDrawerBody"></div>
+  </aside>
+  <!-- 加入考证目标对话框 -->
+  <dialog class="wb-dialog" id="cpDialog" aria-labelledby="cpDialogTitle">
+    <form class="wb-dialog-form" id="cpForm" method="dialog">
+      <header class="wb-dialog-head">
+        <h2 id="cpDialogTitle">加入考证目标</h2>
+        <button type="button" class="btn btn-quiet btn-sm" id="cpDialogClose" aria-label="关闭">关闭</button>
+      </header>
+      <div class="wb-dialog-body">
+        <p class="wb-cert-target" id="cpTargetName"></p>
+        <div class="wb-field" id="cpSubjectField">
+          <label>考试科目</label>
+          <div class="wb-subject-list" id="cpSubjectList"></div>
+          <p class="wb-hint" id="cpSubjectRule"></p>
+        </div>
+        <div class="wb-field">
+          <label for="cpExamDate">考试日期</label>
+          <input id="cpExamDate" name="exam_date" type="date" />
+          <p class="wb-hint" id="cpDateHint"></p>
+        </div>
+        <div class="wb-field">
+          <label for="cpLevel">当前基础</label>
+          <select id="cpLevel" name="level">
+            <option value="0">零基础</option>
+            <option value="1" selected>了解一点</option>
+            <option value="2">有基础</option>
+            <option value="3">比较熟悉</option>
+            <option value="4">接近通过</option>
+          </select>
+        </div>
+        <div class="wb-field">
+          <label for="cpMinutes">每日学习时间</label>
+          <select id="cpMinutes" name="daily_minutes">
+            <option value="30">30 分钟</option>
+            <option value="60" selected>1 小时</option>
+            <option value="90">1.5 小时</option>
+            <option value="120">2 小时</option>
+            <option value="180">3 小时</option>
+          </select>
+        </div>
+        <div class="wb-dialog-error" id="cpError" role="alert" hidden></div>
+      </div>
+      <footer class="wb-dialog-foot">
+        <button type="button" class="btn btn-quiet btn-sm" id="cpCancel">取消</button>
+        <button type="submit" class="btn btn-primary btn-sm" id="cpSave">生成备考计划</button>
+      </footer>
+    </form>
+  </dialog>
+  <!-- 添加/编辑证书荣誉 -->
+  <dialog class="wb-dialog" id="honorDialog" aria-labelledby="honorDialogTitle">
+    <form class="wb-dialog-form" id="honorForm" method="dialog">
+      <header class="wb-dialog-head">
+        <h2 id="honorDialogTitle">添加证书</h2>
+        <button type="button" class="btn btn-quiet btn-sm" id="honorDialogClose" aria-label="关闭">关闭</button>
+      </header>
+      <div class="wb-dialog-body">
+        <div class="wb-field">
+          <label for="hfName">证书名称 <span class="wb-req">*</span></label>
+          <input id="hfName" required maxlength="60" placeholder="比如：大学英语四级" />
+        </div>
+        <div class="wb-field-row">
+          <div class="wb-field">
+            <label for="hfIssuer">发证机构</label>
+            <input id="hfIssuer" maxlength="40" placeholder="选填" />
+          </div>
+          <div class="wb-field">
+            <label for="hfDate">取得时间</label>
+            <input id="hfDate" type="date" />
+          </div>
+        </div>
+        <div class="wb-field">
+          <label for="hfScore">成绩 / 等级</label>
+          <input id="hfScore" maxlength="20" placeholder="选填，比如：512 / 二级甲等" />
+        </div>
+        <div class="wb-field">
+          <label for="hfImage">证书图片</label>
+          <input id="hfImage" type="file" accept="image/*" />
+          <p class="wb-hint">图片仅在本机预览，暂不上传服务器。</p>
+        </div>
+        <p class="wb-hint">这里记录的是你自填的信息，不会标记为官方认证。</p>
+        <div class="wb-dialog-error" id="honorError" role="alert" hidden></div>
+      </div>
+      <footer class="wb-dialog-foot">
+        <button type="button" class="btn btn-quiet btn-sm" id="honorCancel">取消</button>
+        <button type="submit" class="btn btn-primary btn-sm" id="honorSave">保存</button>
+      </footer>
+    </form>
+  </dialog>
+  <!-- 加入竞赛 -->
+  <dialog class="wb-dialog" id="joinDialog" aria-labelledby="joinDialogTitle">
+    <form class="wb-dialog-form" id="joinForm" method="dialog">
+      <header class="wb-dialog-head">
+        <h2 id="joinDialogTitle">加入竞赛</h2>
+        <button type="button" class="btn btn-quiet btn-sm" id="joinDialogClose" aria-label="关闭">关闭</button>
+      </header>
+      <div class="wb-dialog-body">
+        <p class="wb-cert-target" id="joinTargetName"></p>
+        <div class="wb-field">
+          <label for="jfRole">参赛方式</label>
+          <input id="jfRole" maxlength="40" placeholder="个人赛 / 团队赛-队长 / 团队赛-成员" />
+        </div>
+        <div class="wb-field">
+          <label for="jfLevel">个人基础</label>
+          <select id="jfLevel">
+            <option value="0">零基础</option>
+            <option value="1" selected>了解一点</option>
+            <option value="2">有基础</option>
+            <option value="3">比较熟悉</option>
+            <option value="4">参加过</option>
+          </select>
+        </div>
+        <div class="wb-field">
+          <label for="jfGoal">参赛目标</label>
+          <input id="jfGoal" maxlength="80" placeholder="比如：进省赛 / 拿校级奖" />
+        </div>
+        <div class="wb-field">
+          <label for="jfDeadline">截止日期</label>
+          <input id="jfDeadline" type="date" />
+          <p class="wb-hint" id="jfDeadlineHint"></p>
+        </div>
+        <div class="wb-dialog-error" id="joinError" role="alert" hidden></div>
+      </div>
+      <footer class="wb-dialog-foot">
+        <button type="button" class="btn btn-quiet btn-sm" id="joinCancel">取消</button>
+        <button type="submit" class="btn btn-primary btn-sm" id="joinSave">生成备赛计划</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- 添加成果 -->
+  <dialog class="wb-dialog" id="outcomeDialog" aria-labelledby="outcomeDialogTitle">
+    <form class="wb-dialog-form" id="outcomeForm" method="dialog">
+      <header class="wb-dialog-head">
+        <h2 id="outcomeDialogTitle">添加成果</h2>
+        <button type="button" class="btn btn-quiet btn-sm" id="outcomeDialogClose" aria-label="关闭">关闭</button>
+      </header>
+      <div class="wb-dialog-body">
+        <div class="wb-field">
+          <label for="ofTitle">成果名称 <span class="wb-req">*</span></label>
+          <input id="ofTitle" required maxlength="80" placeholder="比如：蓝桥杯省赛三等奖" />
+        </div>
+        <div class="wb-field-row">
+          <div class="wb-field">
+            <label for="ofLevel">级别</label>
+            <select id="ofLevel">
+              <option value="">未填</option>
+              <option>校级</option><option>省级</option><option>国家级</option><option>国际级</option>
+            </select>
+          </div>
+          <div class="wb-field">
+            <label for="ofDate">获奖时间</label>
+            <input id="ofDate" type="date" />
+          </div>
+        </div>
+        <div class="wb-field">
+          <label for="ofProject">关联项目</label>
+          <select id="ofProject"><option value="">不关联</option></select>
+        </div>
+        <div class="wb-dialog-error" id="outcomeError" role="alert" hidden></div>
+      </div>
+      <footer class="wb-dialog-foot">
+        <button type="button" class="btn btn-quiet btn-sm" id="outcomeCancel">取消</button>
+        <button type="submit" class="btn btn-primary btn-sm" id="outcomeSave">保存</button>
+      </footer>
+    </form>
+  </dialog>
+  <!-- 课表导入 -->
+  <dialog class="wb-dialog wb-dialog-wide" id="importDialog" aria-labelledby="importTitle">
+    <div class="wb-dialog-form">
+      <header class="wb-dialog-head">
+        <h2 id="importTitle">导入课表</h2>
+        <button type="button" class="btn btn-quiet btn-sm" id="importClose" aria-label="关闭">关闭</button>
+      </header>
+      <div class="wb-dialog-body">
+        <div class="wb-import-tabs" role="tablist">
+          <button type="button" class="wb-import-tab is-active" data-import-tab="file" role="tab">文件导入</button>
+          <button type="button" class="wb-import-tab" data-import-tab="shot" role="tab">截图识别</button>
+          <button type="button" class="wb-import-tab" data-import-tab="jw" role="tab">教务系统</button>
+        </div>
+
+        <section class="wb-import-panel" id="importFilePanel">
+          <p class="wb-hint">支持 Excel（.xlsx）、JSON、ICS 日历。教务系统导出后用这里上传即可。</p>
+          <input type="file" id="importFileInput" accept=".xlsx,.xlsm,.json,.ics" />
+          <details class="wb-import-help">
+            <summary>JSON 格式说明</summary>
+            <pre class="wb-import-pre" id="importJsonHelp">加载中…</pre>
+          </details>
+        </section>
+
+        <section class="wb-import-panel" id="importShotPanel" hidden>
+          <p class="wb-hint">上传课表截图。中文识别准确率有限，结果一定需要在下面核对。</p>
+          <input type="file" id="importShotInput" accept="image/*" />
+        </section>
+
+        <section class="wb-import-panel" id="importJwPanel" hidden>
+          <p class="wb-hint">出于安全与合规考虑，我们不代理学校登录、也不保存账号密码。</p>
+          <ol class="wb-import-steps">
+            <li>在浏览器新标签页打开你学校的教务系统并自行登录。</li>
+            <li>找到「课表查询」，用系统自带的「导出 Excel」或「导出 ICS」。</li>
+            <li>回到这里，用「文件导入」上传导出的文件。</li>
+          </ol>
+          <p class="wb-hint">如果学校没有导出功能，可以用截图识别，或手动添加。</p>
+        </section>
+
+        <div class="wb-dialog-error" id="importError" role="alert" hidden></div>
+
+        <div id="importPreview" hidden>
+          <div class="wb-import-summary" id="importSummary"></div>
+          <div class="wb-import-table-wrap">
+            <table class="wb-import-table" id="importTable"></table>
+          </div>
+          <div class="wb-import-mode">
+            <label><input type="radio" name="importMode" value="merge" checked /> 增量合并（跳过重复）</label>
+            <label><input type="radio" name="importMode" value="replace" /> 覆盖原课表</label>
+          </div>
+        </div>
+      </div>
+      <footer class="wb-dialog-foot">
+        <button type="button" class="btn btn-quiet btn-sm" id="importCancel">取消</button>
+        <button type="button" class="btn btn-primary btn-sm" id="importApply" disabled>确认导入</button>
+      </footer>
+    </div>
+  </dialog>
+</body>
+</html>
+
