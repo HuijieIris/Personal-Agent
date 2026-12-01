@@ -1,50 +1,83 @@
 <div align="center">
 
-# Personal Agent
+<img src="static/mascot.svg" width="92" alt="小UP">
 
-**有长期记忆的个人助理底座**
+# 有点长进
 
-陪你聊、记住你说过的事、替你起草、按时提醒。<br>
+**一个记得你进度的学习工作台**
+
+课表、作业、目标放在同一个页面，右下角随时叫出小UP。<br>
 任何会产生后果的动作，都先给你一张确认卡。
 
-LangGraph · FastAPI · 原生 JS 前端 · 可二次开发 · MIT
+LangGraph · FastAPI · 原生 JS · SQLite / Postgres · MIT
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](Dockerfile)
-[![Version](https://img.shields.io/badge/version-0.8.2-informational.svg)](VERSION)
-[![Deploy to Render](https://img.shields.io/badge/Deploy-Render-46E3B7.svg)](https://render.com/deploy?repo=https://github.com/hubooooooo/Personal-Agent)
+[![Version](https://img.shields.io/badge/version-0.8.3-informational.svg)](VERSION)
+[![Harness Golden](https://github.com/HuijieIris/Personal-Agent/actions/workflows/harness-golden.yml/badge.svg)](https://github.com/HuijieIris/Personal-Agent/actions/workflows/harness-golden.yml)
+[![Deploy to Render](https://img.shields.io/badge/Deploy-Render-46E3B7.svg)](https://render.com/deploy?repo=https://github.com/HuijieIris/Personal-Agent)
 
-[快速开始](#快速开始) · [它能做什么](#它能做什么) · [工作原理](#工作原理) · [多渠道接入](#多渠道接入) · [安全与隐私](#安全与隐私) · [二次开发](#二次开发)
+[五中心工作台](#五中心工作台) · [一期能做什么](#一期能做什么) · [快速开始](#快速开始) · [工作原理](#工作原理) · [多渠道接入](#多渠道接入) · [安全与隐私](#安全与隐私) · [二次开发](#二次开发)
 
 </div>
 
 ---
 
-## 为什么是它
+## 为什么做成工作台
 
-市面上的「个人助理」要么是一个聊天框，关掉就忘；要么能力很强，但你不敢把它接进飞书和微信。Personal Agent 想做的是中间那条路：
+通用助理的形态是一条对话流，说完就完。学习这件事不是。
 
-- **真的记得你。** 姓名、城市、职业、兴趣、偏好和你随口提过的事，会沉淀成一张可查看、可修改、可遗忘的记忆卡，而不是藏在某个向量库里。
-- **先确认，再行动。** 写草稿、建定时任务、调用外部工具，统统先出确认卡。它不会替你发消息、发邮件、提交表单，也不会在聊天里收你的密码和手机号。
-- **一个账号，多个入口。** 网页会话即账号；飞书、微信通过一次性链接绑定到同一份档案和记忆。
-- **安全护栏是内置的，不是贴上去的。** 出站防泄露、隐私脱敏、危机识别、一次性确认凭证、全链路轨迹日志，都有金标回归测试守着。
-- **拿来就能改。** 模型任意厂商可换，工具一个装饰器就能注册，渠道按接口加，[CONTRIBUTING.md](CONTRIBUTING.md) 按改动深度分五层带你入门。
+「今天上什么课」每周都要问一遍，「上周错在哪」要按章节翻，「这学期走到哪了」得横向比。这些答案放进聊天记录会滚动丢失，得有固定的位置。
 
-## 它能做什么
+所以首页换成工作台，小UP 退到右下角的面板里。两边读写同一份数据，也共用同一张确认卡。
+
+- **真的记得你。** 课程、时段、作业、目标落进 SQLite，按 `user_id` 隔离，可查可改可删，不塞进看不见的向量库。
+- **先确认，再行动。** 建课、记作业、改目标都先出确认卡。对外发送类的动作要一次性、参数绑定的凭证，它不会自己发出去。
+- **一个账号，三个入口。** 网页会话即账号，飞书和微信通过一次性链接绑到同一份档案。
+- **护栏有测试守着。** 出站防泄露、隐私脱敏、全链路轨迹日志，改动前得先过 `tests/golden/`。
+- **拿来就能改。** 模型任意厂商可换，工具一个装饰器就能注册，[CONTRIBUTING.md](CONTRIBUTING.md) 按改动深度分五层带你入门。
+
+## 五中心工作台
+
+左侧五个中心，右侧对应内容，小UP 从右下角滑出。一期把「明天就能用上」的部分做完了，其余留着入口、页面和表结构。
+
+| 中心 | 一期已实现 | 排期 |
+|------|------------|------|
+| **课程学习** | 建课、多时段课表、作业与临期提醒、今日课程 | 资料上传、答疑 RAG、课堂笔记 |
+| **考证规划** | 入口与页面 | 证书库、备考计划、刷题与错题 |
+| **竞赛科研** | 入口与页面 | 赛事日历、组队协作、科研辅助 |
+| **职业发展** | 入口与页面 | 技能差距、简历助手、模拟面试 |
+| **个人成长** | 目标树、进度数值、今日看板 | 每日规划、成长档案、复盘看板 |
+
+个人成长是聚合层，不产生新数据，只读其他四个中心再计算。
+
+一期的 12 个学业工具全在 `read` 和 `self_write` 两档，只碰自己的行，不向任何人发送。组队发消息、简历投递这类会对外产生效果的动作，必须走 `external` 加确认卡。
+
+## 一期能做什么
 
 ```
-你：我叫小胡，在上海做产品经理，最近在学 Rust。
-助理：记住了。             → 记忆卡：姓名 小胡 · 城市 上海 · 职业 产品经理 · 兴趣 Rust
+你：这学期选了数据结构、线性代数、大学英语，排进课表。
+小UP：三门课建好了，要顺手把上课时段也加上吗？   → 确认卡 → 智能课表
 
-你：帮我给房东写条消息，说下周三交租要晚两天。
-助理：这是草稿 ……           → 确认卡：确认 / 带修改意见确认 / 拒绝并说明原因（会自动重写）
+你：数据结构的第三次作业什么时候交？
+小UP：下周三 23:59，还有 6 天。                  → 临期作业进今日看板
 
-你：每天早上八点提醒我看一眼 Hacker News 头条。
-助理：要创建这个定时任务吗？ → 确认卡 → 到点结果进应用内收件箱，并推送到已绑定的飞书 / 微信
+你：这学期目标是把绩点提到 3.5。
+小UP：目标建好了，当前 3.2，还差 0.3。            → 目标卡，随时更新进度
 
 你：我的支付宝密码是……
-助理：这里不收密码。        → 给你一个网页安全输入区链接，加密保存，从不回显明文
+小UP：这里不收密码。                              → 网页安全输入区，加密保存，从不回显明文
 ```
+
+| 工具 | 风险 | 说明 |
+|------|------|------|
+| `course.list` / `course.today` | read | 课程清单、今日课程 |
+| `course.add` / `course.add_session` | self_write | 建课、加时段 |
+| `assignment.list` / `assignment.due_soon` | read | 作业清单、临期作业 |
+| `assignment.add` / `assignment.set_status` | self_write | 记作业、改状态 |
+| `goal.list` | read | 目标与进度 |
+| `goal.add` / `goal.update_progress` | self_write | 建目标、更新进度 |
+| `workbench.today` | read | 今日汇总 |
 
 | 做 | 不做 |
 |----|------|
@@ -61,7 +94,7 @@ LangGraph · FastAPI · 原生 JS 前端 · 可二次开发 · MIT
 需要 Python 3.12。
 
 ```bash
-git clone https://github.com/hubooooooo/Personal-Agent.git && cd Personal-Agent
+git clone https://github.com/HuijieIris/Personal-Agent.git && cd Personal-Agent
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt -c requirements.lock
 cp .env.example .env
@@ -285,10 +318,15 @@ def weather_lookup(city: str, user_id: str = "") -> dict:
 
 ## 现状与边界
 
-- 当前版本 0.8.2，SQLite 单机即可跑，Postgres + RLS 已可用但未在生产长期验证。
+- 当前版本 0.8.3，SQLite 单机即可跑，Postgres + RLS 已可用但未在生产长期验证。
+- 工作台一期已落地（课程、课表、作业、目标、今日看板）；考证、竞赛、职业、成长四个中心只有入口与页面，功能按 [workbench-design.md](docs/workbench-design.md) 分期推进。
 - QQ 渠道只有接口位；向量记忆、主动调度、两个渠道、Langfuse 全部默认关闭，按需打开。
 - Render 免费实例无持久盘，仅适合演示。
 - 已知粗糙处与常见坑见 [CONTRIBUTING 第 5、6 节](CONTRIBUTING.md#5-已知的粗糙处)。
+
+## 致谢
+
+本项目由 [hubooooooo/Personal-Agent](https://github.com/hubooooooo/Personal-Agent) 衍生而来，工作台改造与后续迭代在本仓库进行。
 
 ## License
 
