@@ -9,9 +9,8 @@
 课表、作业、目标放在同一个页面，右下角随时叫出小UP。<br>
 任何会产生后果的动作，都先给你一张确认卡。
 
-LangGraph · FastAPI · 原生 JS · SQLite / Postgres · MIT
+LangGraph · FastAPI · 原生 JS · SQLite / Postgres
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](Dockerfile)
 [![Version](https://img.shields.io/badge/version-0.8.3-informational.svg)](VERSION)
 [![Harness Golden](https://github.com/HuijieIris/Personal-Agent/actions/workflows/harness-golden.yml/badge.svg)](https://github.com/HuijieIris/Personal-Agent/actions/workflows/harness-golden.yml)
@@ -327,7 +326,3 @@ def weather_lookup(city: str, user_id: str = "") -> dict:
 ## 致谢
 
 本项目由 [hubooooooo/Personal-Agent](https://github.com/hubooooooo/Personal-Agent) 衍生而来，工作台改造与后续迭代在本仓库进行。
-
-## License
-
-[MIT](LICENSE)
